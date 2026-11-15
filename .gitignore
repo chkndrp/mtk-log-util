@@ -1,0 +1,12 @@
+*
+
+!*.py
+!.gitignore
+!.pylintrc
+!.*/**
+
+!mtkclient/
+!mtkclient/**
+
+!LICENSE
+!README.md
