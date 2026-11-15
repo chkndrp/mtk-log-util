@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 
+"""Main CLI entry point"""
+
 # mtkclient wrapper for getting bootloader or kernel logs from a mediatek device
 # Copyright (C) 2026 chkndrp
 #
