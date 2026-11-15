@@ -254,17 +254,20 @@ def main() -> bool:
     parser.add_argument(
         '--mtkclient-args', 
         type=str,
-        help=f'Extra mtkclient arguments (default: "{MTK_CLIENT_ARGS}")'
+        help=f'Extra mtkclient arguments (default: "{MTK_CLIENT_ARGS}")',
+        metavar='ARGS'
     )
     parser.add_argument(
         '--pstore-address',
         type=str,
-        help=f'Pstore memory address (default: {PSTORE_ADDRESS})'
+        help=f'Pstore memory address (default: {PSTORE_ADDRESS})',
+        metavar='HEX'
     )
     parser.add_argument(
         '--pstore-size', 
         type=str,
-        help=f'Pstore memory size (default: {PSTORE_SIZE})'
+        help=f'Pstore memory size (default: {PSTORE_SIZE})',
+        metavar="HEX"
     )
     parser.add_argument(
         '--auto-detect-pstore',
