@@ -53,7 +53,7 @@ This script does not take `pstore` compression into account,
 and might result in the first half of the data being corrupted if enabled.
 
 ## Requirements
-- Python 3.10 or newer
+- Python 3.11 or newer
 - Cloning with `--recurse-submodules` to fetch [mtkclient](https://github.com/bkerler/mtkclient) repo
 - Installed [mtkclient requirements](https://github.com/bkerler/mtkclient/blob/main/requirements.txt) 
 and followed the [setup instructions](https://github.com/bkerler/mtkclient/blob/main/README-INSTALL.md)
