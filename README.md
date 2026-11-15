@@ -19,6 +19,8 @@ If you haven't already, i recommend following the [mtkclient setup instructions]
 
 ## Usage
 ```
+usage: logutil.py [-h] [--mtkclient-args ARGS] [--pstore-address HEX] [--pstore-size HEX] [--auto-detect-pstore] [--dont-peek-via-da] {expdb,pstore} filename
+
 mtk-log-util - mtkclient wrapper for getting bootloader or kernel logs from a mediatek device
 
 positional arguments:
@@ -27,14 +29,12 @@ positional arguments:
 
 options:
   -h, --help            show this help message and exit
-  --mtkclient-args MTKCLIENT_ARGS
-                        Extra mtkclient arguments (default: "")
-  --pstore-address PSTORE_ADDRESS
-                        Pstore memory address (default: 0x48090000)
-  --pstore-size PSTORE_SIZE
-                        Pstore memory size (default: 0xe0000)
-  --auto-detect-pstore  Auto-detect pstore address and size from expdb partition (pstore only)
-  --dont-peek-via-da    Don't do a peek via Download Agent (use in case of issues) (pstore only)
+  --mtkclient-args ARGS
+                        Extra mtkclient arguments (default: "") (default: None)
+  --pstore-address HEX  Pstore memory address (default: 0x48090000) (default: None)
+  --pstore-size HEX     Pstore memory size (default: 0xe0000) (default: None)
+  --auto-detect-pstore  Auto-detect pstore address and size from expdb partition (pstore only) (default: False)
+  --dont-peek-via-da    Don't do a peek via Download Agent (use in case of issues) (pstore only) (default: True)
 ```
 
 ## Basic Examples
