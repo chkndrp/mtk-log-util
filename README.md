@@ -48,6 +48,20 @@ Extracting `preloader`/`tee`/`lk` logs. Will work only if the partition exists
 python logutil.py expdb expdb.txt
 ```
 
+## Auto-detecting the pstore region
+The pstore address and size can vary between devices. Use `--auto-detect-pstore`
+to extract the `expdb` partition and search it for `pstore_addr` and
+`pstore_size` values. Any values found are used for the pstore memory read.
+
+```shell
+python logutil.py pstore pstore.txt --auto-detect-pstore
+```
+
+If either value is not found, its default is used (address `0x48090000`,
+size `0xe0000`). Detection also falls back to both defaults if `expdb` cannot
+be extracted or read. You can provide `--pstore-address` and/or `--pstore-size`
+to override the detected value for either field.
+
 ## Notes
 This script does not take `pstore` compression into account, 
 and might result in the first half of the data being corrupted if enabled.
