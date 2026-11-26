@@ -33,7 +33,7 @@ from pathlib import Path
 MTK_CLIENT_CMD = 'python mtkclient/mtk.py'
 
 # Default values if no arguments are supplied.
-MTK_CLIENT_ARGS = ''
+MTK_CLIENT_ARGS = None
 # Extracted from MT6833P (opal).
 PSTORE_ADDRESS = '0x48090000'
 PSTORE_SIZE = '0xe0000'
@@ -114,10 +114,13 @@ def extract_with_mtkclient(extraction_type: str, output_filename: str,
     cmd : str
 
     if extraction_type == 'expdb':
-        cmd =  f'{MTK_CLIENT_CMD} r expdb {output_filename} {MTK_CLIENT_ARGS}'
+        cmd = f'{MTK_CLIENT_CMD} r expdb {output_filename}'
     elif extraction_type == 'pstore':
-        cmd =  f'{MTK_CLIENT_CMD} {'da' if da else ''} peek {address} {size} '
-        cmd += f'--filename {output_filename} {MTK_CLIENT_ARGS}'
+        cmd = f'{MTK_CLIENT_CMD} {'da' if da else ''} peek {address} {size} '
+        cmd += f'--filename {output_filename}'
+
+    if MTK_CLIENT_ARGS:
+        cmd += f' {MTK_CLIENT_ARGS}'
 
     return run_command(cmd)
 
@@ -238,6 +241,8 @@ def extract_pstore(output_file: Path, pstore_address: str | None = None,
 def main() -> bool:
     """Main entry point"""
 
+    global MTK_CLIENT_ARGS
+
     parser = argparse.ArgumentParser(
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
         description='''mtk-log-util - mtkclient wrapper for getting bootloader
@@ -256,7 +261,8 @@ def main() -> bool:
     parser.add_argument(
         '--mtkclient-args', 
         type=str,
-        help=f'Extra mtkclient arguments (default: "{MTK_CLIENT_ARGS}")',
+        help='Extra mtkclient arguments',
+        default=MTK_CLIENT_ARGS,
         metavar='ARGS'
     )
     parser.add_argument(
@@ -282,6 +288,8 @@ def main() -> bool:
         help='Don\'t do a peek via Download Agent (use in case of issues) (pstore only)'
     )
     args = parser.parse_args()
+
+    MTK_CLIENT_ARGS = args.mtkclient_args
 
     if args.auto_detect_pstore or args.dont_peek_via_da and args.command != 'pstore':
         logger.warning('This argument is valid only with pstore command, ignoring')
