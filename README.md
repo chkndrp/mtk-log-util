@@ -30,9 +30,9 @@ positional arguments:
 options:
   -h, --help            show this help message and exit
   --mtkclient-args ARGS
-                        Extra mtkclient arguments (default: "") (default: None)
-  --pstore-address HEX  Pstore memory address (default: 0x48090000) (default: None)
-  --pstore-size HEX     Pstore memory size (default: 0xe0000) (default: None)
+                        Extra mtkclient arguments (default: None)
+  --pstore-address HEX  Pstore memory address (fallback: 0x48090000) (default: None)
+  --pstore-size HEX     Pstore memory size (fallback: 0xe0000) (default: None)
   --auto-detect-pstore  Auto-detect pstore address and size from expdb partition (pstore only) (default: False)
   --dont-peek-via-da    Don't do a peek via Download Agent (use in case of issues) (pstore only) (default: True)
 ```
@@ -40,12 +40,12 @@ options:
 ## Basic Examples
 Extracting `pstore` memory region. Will work only if DRAM was not cleared (eg. after panic)
 ```shell
-python logutil.py pstore
+python logutil.py pstore pstore.txt
 ```
 
 Extracting `preloader`/`tee`/`lk` logs. Will work only if the partition exists
 ```shell
-python logutil.py expdb
+python logutil.py expdb expdb.txt
 ```
 
 ## Notes
